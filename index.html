@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NO DEBERÍAMOS VIVIR ASÍ — Campaña de Prevención Comunitaria</title>
+
+  <!-- ============================================================
+       FUENTES — Cambiar aquí si se desea otra tipografía
+       Barlow Condensed: títulos de impacto
+       IBM Plex Sans: cuerpo legible
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES GLOBALES — Modificar colores aquí
+    ============================================================ */
+    :root {
+      --negro:        #0a0a0b;
+      --carbon:       #121214;
+      --carbon-medio: #1c1c1f;
+      --gris-oscuro:  #2a2a2e;
+      --gris-medio:   #4a4a52;
+      --gris-claro:   #9999a8;
+      --blanco:       #f0f0ee;
+      --blanco-usado: #d8d8d0;
+      --rojo:         #c0292b;
+      --rojo-vivo:    #e03030;
+      --rojo-oscuro:  #8a1a1a;
+      --amarillo:     #c9a227;
+      --amarillo-vivo:#e8b830;
+
+      --fuente-titulo: 'Barlow Condensed', sans-serif;
+      --fuente-cuerpo: 'IBM Plex Sans', sans-serif;
+    }
+
+    /* ============================================================
+       RESET Y BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: var(--fuente-cuerpo);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Textura de grano global — sutil */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILIDADES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tag-label {
+      font-family: var(--fuente-titulo);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rojo-vivo);
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .seccion-titulo {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .seccion-subtitulo {
+      font-size: 1.1rem;
+      color: var(--gris-claro);
+      max-width: 680px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .frase-destacada {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* ============================================================
+       BARRA DE NAVEGACIÓN
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,11,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,41,43,0.2);
+      transition: background 0.3s;
+    }
+
+    .navbar-brand {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blanco);
+    }
+
+    .navbar-brand span { color: var(--rojo-vivo); }
+
+    .navbar-nav {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .navbar-nav a {
+      font-family: var(--fuente-titulo);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gris-claro);
+      transition: color 0.2s;
+    }
+
+    .navbar-nav a:hover { color: var(--rojo-vivo); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--blanco);
+      transition: all 0.3s;
+    }
+
+    /* Menú móvil */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--negro);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .mobile-menu.abierto { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      color: var(--blanco);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--rojo-vivo); }
+
+    .mobile-cerrar {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: var(--blanco);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-nav { display: none; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ============================================================
+       BOTONES
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      font-family: var(--fuente-titulo);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+
+    .btn-rojo {
+      background: var(--rojo);
+      color: var(--blanco);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-rojo:hover {
+      background: var(--rojo-vivo);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--amarillo);
+      border: 2px solid var(--amarillo);
+    }
+
+    .btn-outline:hover {
+      background: var(--amarillo);
+      color: var(--negro);
+    }
+
+    /* ============================================================
+       HERO — Sección 1
+       Modificar: título, subtítulo, imagen de fondo (background-image)
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Fondo: degradado oscuro + textura de calle */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(192,41,43,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(201,162,39,0.04) 0%, transparent 50%),
+        linear-gradient(160deg, #0a0a0b 0%, #12121a 50%, #0f0c0c 100%);
+      z-index: 0;
+    }
+
+    /* Líneas de cuadrícula urbana */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(192,41,43,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192,41,43,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    /* Acento diagonal rojo */
+    .hero-diagonal {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 60%, rgba(192,41,43,0.06) 100%);
+      border-left: 1px solid rgba(192,41,43,0.15);
+      clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .hero-alerta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(192,41,43,0.15);
+      border: 1px solid var(--rojo);
+      padding: 6px 16px;
+      margin-bottom: 28px;
+      font-family: var(--fuente-titulo);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rojo-vivo);
+    }
+
+    .hero-alerta-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--rojo-vivo);
+      border-radius: 50%;
+      animation: pulso 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* TÍTULO PRINCIPAL — Modificar texto aquí */
+    .hero-titulo {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 8.5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--blanco);
+      margin-bottom: 28px;
+    }
+
+    .hero-titulo .linea-roja {
+      color: var(--rojo-vivo);
+      display: block;
+      -webkit-text-stroke: 2px var(--rojo-vivo);
+    }
+
+    .hero-titulo .linea-outline {
+      -webkit-text-stroke: 2px var(--blanco-usado);
+      color: transparent;
+    }
+
+    /* SUBTÍTULO HERO */
+    .hero-subtitulo {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--gris-claro);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      border-left: 3px solid var(--rojo);
+      padding-left: 20px;
+    }
+
+    .hero-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Indicador de scroll */
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 1;
+      animation: bajar 2s ease-in-out infinite;
+    }
+
+    .hero-scroll span {
+      font-family: var(--fuente-titulo);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+    }
+
+    .hero-scroll-linea {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--rojo), transparent);
+    }
+
+    @keyframes bajar {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ============================================================
+       SECCIÓN 2: EL PROBLEMA
+    ============================================================ */
+    .seccion {
+      padding: 100px 0;
+    }
+
+    .seccion-alt {
+      background: var(--carbon);
+    }
+
+    .seccion-separador {
+      width: 60px;
+      height: 4px;
+      background: var(--rojo);
+      margin: 20px 0 40px;
+    }
+
+    /* Tarjetas de frases impactantes */
+    .frases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .frase-card {
+      background: var(--carbon-medio);
+      border: 1px solid var(--gris-oscuro);
+      border-left: 4px solid var(--rojo);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .frase-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      font-family: var(--fuente-titulo);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(192,41,43,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .frase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rojo-vivo);
+    }
+
+    .frase-card p {
+      font-family: var(--fuente-titulo);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      text-transform: uppercase;
+      color: var(--blanco);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       SECCIÓN 3: ESTADÍSTICAS — Infografía de figuras
+    ============================================================ */
+    .estadistica-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .estadistica-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .estadistica-numero {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: clamp(5rem, 12vw, 9rem);
+      line-height: 0.85;
+      color: var(--rojo-vivo);
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .estadistica-numero sup {
+      font-size: 2.5rem;
+      margin-top: 12px;
+      color: var(--amarillo);
+    }
+
+    .estadistica-label {
+      font-family: var(--fuente-titulo);
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blanco-usado);
+      margin-top: 8px;
+    }
+
+    .estadistica-texto {
+      color: var(--gris-claro);
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    /* Infografía de 100 figuras */
+    .figuras-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .figura {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .figura svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Figura persona (SVG inline) */
+    .figura.activa svg path { fill: var(--rojo-vivo); }
+    .figura.inactiva svg path { fill: var(--gris-oscuro); }
+
+    /* ============================================================
+       SECCIÓN 4: LO QUE PROPONEMOS — Pilares
+    ============================================================ */
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .pilar-card {
+      background: var(--carbon-medio);
+      border: 1px solid var(--gris-oscuro);
+      padding: 36px 28px;
+      position: relative;
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+
+    .pilar-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--rojo);
+    }
+
+    .pilar-card:nth-child(2)::after { background: var(--amarillo); }
+    .pilar-card:nth-child(3)::after { background: var(--rojo-vivo); }
+
+    .pilar-card:hover { transform: translateY(-6px); }
+
+    .pilar-numero {
+      font-family: var(--fuente-titulo);
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pilar-icono {
+      width: 48px;
+      height: 48px;
+      background: rgba(192,41,43,0.12);
+      border: 1px solid rgba(192,41,43,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .pilar-card:nth-child(2) .pilar-icono {
+      background: rgba(201,162,39,0.12);
+      border-color: rgba(201,162,39,0.3);
+    }
+
+    .pilar-icono svg { width: 24px; height: 24px; }
+
+    .pilar-nombre {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      color: var(--blanco);
+      margin-bottom: 4px;
+    }
+
+    .pilar-subtag {
+      font-family: var(--fuente-titulo);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--rojo-vivo);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .pilar-card:nth-child(2) .pilar-subtag { color: var(--amarillo); }
+
+    .pilar-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pilar-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--gris-claro);
+      font-size: 0.95rem;
+    }
+
+    .pilar-lista li::before {
+      content: '—';
+      color: var(--rojo-vivo);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pilar-card:nth-child(2) .pilar-lista li::before { color: var(--amarillo); }
+
+    /* ============================================================
+       SECCIÓN 5: RESPONSABILIDAD COMPARTIDA
+    ============================================================ */
+    .responsabilidad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      margin-top: 56px;
+      border: 1px solid var(--gris-oscuro);
+    }
+
+    .responsabilidad-col {
+      background: var(--carbon-medio);
+      padding: 36px 28px;
+      border-right: 1px solid var(--gris-oscuro);
+    }
+
+    .responsabilidad-col:last-child { border-right: none; }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gris-oscuro);
+    }
+
+    .col-icono {
+      width: 40px;
+      height: 40px;
+      background: rgba(192,41,43,0.1);
+      border: 1px solid rgba(192,41,43,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .responsabilidad-col:nth-child(2) .col-icono {
+      background: rgba(201,162,39,0.1);
+      border-color: rgba(201,162,39,0.25);
+    }
+
+    .responsabilidad-col:nth-child(3) .col-icono {
+      background: rgba(192,41,43,0.08);
+      border-color: rgba(192,41,43,0.2);
+    }
+
+    .col-titulo {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      color: var(--blanco);
+    }
+
+    .col-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .col-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--gris-claro);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .col-lista li::before {
+      content: '▸';
+      color: var(--rojo-vivo);
+      flex-shrink: 0;
+    }
+
+    .responsabilidad-col:nth-child(2) .col-lista li::before { color: var(--amarillo); }
+    .responsabilidad-col:nth-child(3) .col-lista li::before { color: var(--amarillo-vivo); }
+
+    /* Frase destacada de responsabilidad */
+    .frase-box {
+      background: rgba(192,41,43,0.07);
+      border: 1px solid rgba(192,41,43,0.3);
+      border-left: 5px solid var(--rojo);
+      padding: 28px 32px;
+      margin-top: 40px;
+    }
+
+    .frase-box p {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blanco);
+      line-height: 1.3;
+    }
+
+    /* ============================================================
+       SECCIÓN 6: ACCIONES CONCRETAS
+    ============================================================ */
+    .acciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .accion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--carbon-medio);
+      border: 1px solid var(--gris-oscuro);
+      padding: 20px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .accion-item:hover {
+      border-color: var(--amarillo);
+      transform: translateX(4px);
+    }
+
+    .accion-num {
+      font-family: var(--fuente-titulo);
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(201,162,39,0.25);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .accion-item:hover .accion-num { color: var(--amarillo); }
+
+    .accion-texto {
+      font-size: 0.9rem;
+      color: var(--gris-claro);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+
+    /* ============================================================
+       SECCIÓN 7: LO QUE NO PROPONEMOS
+    ============================================================ */
+    .no-lista-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 48px;
+    }
+
+    .no-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--gris-oscuro);
+      background: var(--negro);
+    }
+
+    .no-icono {
+      color: var(--rojo-vivo);
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .no-texto {
+      font-size: 0.9rem;
+      color: var(--gris-claro);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SECCIÓN 8: IMPACTO ESPERADO
+    ============================================================ */
+    .impacto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .impacto-item {
+      background: var(--carbon-medio);
+      border: 1px solid var(--gris-oscuro);
+      border-top: 3px solid var(--amarillo);
+      padding: 24px 20px;
+      transition: transform 0.3s;
+    }
+
+    .impacto-item:hover { transform: translateY(-4px); }
+
+    .impacto-icono {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .impacto-texto {
+      font-size: 0.95rem;
+      color: var(--gris-claro);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SECCIÓN 9: CIERRE HERO
+    ============================================================ */
+    .cierre {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .cierre-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(192,41,43,0.12) 0%, transparent 70%),
+        var(--carbon);
+      z-index: 0;
+    }
+
+    .cierre-lineas {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 20px,
+          rgba(192,41,43,0.03) 20px,
+          rgba(192,41,43,0.03) 21px
+        );
+      z-index: 0;
+    }
+
+    .cierre-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cierre-titulo {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--blanco);
+      letter-spacing: -0.02em;
+      max-width: 900px;
+      margin: 0 auto 12px;
+    }
+
+    .cierre-titulo em {
+      font-style: normal;
+      color: var(--rojo-vivo);
+    }
+
+    .cierre-subtitulo {
+      font-size: 1.1rem;
+      color: var(--gris-claro);
+      max-width: 580px;
+      margin: 20px auto 48px;
+      line-height: 1.7;
+    }
+
+    .cierre-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--negro);
+      border-top: 1px solid var(--gris-oscuro);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-marca {
+      font-family: var(--fuente-titulo);
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blanco-usado);
+      margin-bottom: 8px;
+    }
+
+    .footer-marca span { color: var(--rojo-vivo); }
+
+    .footer-texto {
+      font-size: 0.8rem;
+      color: var(--gris-medio);
+    }
+
+    /* ============================================================
+       ANIMACIONES DE SCROLL — fade-in y slide-up
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      .seccion { padding: 70px 0; }
+      .hero-titulo { font-size: clamp(3rem, 14vw, 6rem); }
+      .hero-botones { flex-direction: column; }
+      .responsabilidad-grid { grid-template-columns: 1fr; }
+      .responsabilidad-col { border-right: none; border-bottom: 1px solid var(--gris-oscuro); }
+      .responsabilidad-col:last-child { border-bottom: none; }
+      .estadistica-wrapper { gap: 40px; }
+    }
+
+    /* ============================================================
+       BARRA DE PROGRESO DE LECTURA
+    ============================================================ */
+    .progreso-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--rojo-vivo);
+      z-index: 200;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ============================================================
+       CURSOR PERSONALIZADO (desktop)
+    ============================================================ */
+    @media (pointer: fine) {
+      body { cursor: none; }
+      .cursor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        width: 12px;
+        height: 12px;
+        background: var(--rojo-vivo);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s, opacity 0.2s;
+      }
+      .cursor-ring {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9997;
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(192,41,43,0.5);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: transform 0.15s, width 0.2s, height 0.2s;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Barra de progreso de lectura ── -->
+  <div class="progreso-bar" id="progreso"></div>
+
+  <!-- ── Cursor personalizado ── -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============================================================
+       NAVEGACIÓN
+  ============================================================ -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="navbar-brand">NO DEBERÍAMOS <span>VIVIR ASÍ</span></div>
+    <ul class="navbar-nav">
+      <!-- Modificar los enlaces si se cambian los IDs de sección -->
+      <li><a href="#problema">El Problema</a></li>
+      <li><a href="#propuesta">Propuesta</a></li>
+      <li><a href="#responsabilidad">Responsabilidad</a></li>
+      <li><a href="#acciones">Acciones</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-cerrar" id="menuCerrar" aria-label="Cerrar menú">✕</button>
+    <a href="#problema" class="mobile-link">El Problema</a>
+    <a href="#propuesta" class="mobile-link">Propuesta</a>
+    <a href="#responsabilidad" class="mobile-link">Responsabilidad</a>
+    <a href="#acciones" class="mobile-link">Acciones</a>
+    <a href="#cierre" class="mobile-link">Únete</a>
+  </div>
+
+  <!-- ============================================================
+       SECCIÓN 1: HERO
+       Modificar: hero-titulo, hero-subtitulo, texto de botones
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-diagonal"></div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <!-- Etiqueta de campaña -->
+        <div class="hero-alerta">
+          <span class="hero-alerta-dot"></span>
+          Campaña de prevención comunitaria
+        </div>
+
+        <!-- TÍTULO PRINCIPAL — Modificar texto aquí -->
+        <h1 class="hero-titulo">
+          <span class="linea-outline">No</span>
+          <span class="linea-roja">deberíamos</span>
+          vivir así
+        </h1>
+
+        <!-- SUBTÍTULO — Modificar texto aquí -->
+        <p class="hero-subtitulo">
+          La inseguridad no solo se vive en las calles… también cambia la forma en que una comunidad respira, camina y espera.
+        </p>
+
+        <div class="hero-botones">
+          <a href="#propuesta" class="btn btn-rojo">Ver propuesta comunitaria</a>
+          <a href="#problema" class="btn btn-outline">Conoce el problema</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Explorar</span>
+      <div class="hero-scroll-linea"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 2: EL PROBLEMA
+       Modificar: texto introductorio y frases de las tarjetas
+  ============================================================ -->
+  <section class="seccion seccion-alt" id="problema">
+    <div class="container">
+
+      <span class="tag-label reveal">El problema</span>
+      <h2 class="seccion-titulo reveal">Cuando el miedo<br>se vuelve rutina</h2>
+      <div class="seccion-separador reveal"></div>
+
+      <p class="seccion-subtitulo reveal">
+        No es normal cambiar de ruta por miedo. No es normal avisar cada vez que llegamos. No es normal que una familia viva pendiente del celular esperando un <em style="color:var(--amarillo);font-style:normal;font-weight:600">"ya llegué"</em>.
+      </p>
+
+      <!-- Tarjetas de frases — Modificar textos dentro de <p> -->
+      <div class="frases-grid">
+        <div class="frase-card reveal reveal-delay-1">
+          <p>No es normal vivir con miedo.</p>
+        </div>
+        <div class="frase-card reveal reveal-delay-2">
+          <p>No es normal que una calle vacía pese más que una calle transitada.</p>
+        </div>
+        <div class="frase-card reveal reveal-delay-3">
+          <p>No es normal que una madre aprenda a reconocer ropa en fotografías borrosas.</p>
+        </div>
+        <div class="frase-card reveal reveal-delay-4">
+          <p>No es normal que cuidarse parezca sobrevivir.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 3: ESTADÍSTICAS
+       Modificar: número en estadistica-numero y texto descriptivo
+       El JS genera automáticamente 63 figuras rojas sobre 100
+  ============================================================ -->
+  <section class="seccion" id="estadistica">
+    <div class="container">
+
+      <span class="tag-label reveal">En números</span>
+      <div class="estadistica-wrapper">
+
+        <div class="reveal">
+          <div class="estadistica-numero">63<sup>%</sup></div>
+          <p class="estadistica-label">De las personas se sienten<br>inseguras en México</p>
+          <p class="estadistica-texto">
+            Las cifras importan, pero detrás de cada número hay una familia, una ruta evitada, una llamada de preocupación y una comunidad que aprendió a vivir en alerta.
+          </p>
+          <p style="font-size:0.75rem;color:var(--gris-medio);margin-top:12px;">
+            * Dato referencial. Verificar con la fuente oficial del proyecto (ENVIPE u otras).
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <!-- Las figuras se generan por JavaScript — ver script al final -->
+          <div class="figuras-grid" id="figurasGrid"></div>
+          <p style="font-size:0.75rem;color:var(--gris-medio);margin-top:12px;text-align:right;">
+            Cada figura representa 1% de la población encuestada
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 4: LO QUE PROPONEMOS — Los tres pilares
+       Modificar: nombre del pilar, items de la lista
+  ============================================================ -->
+  <section class="seccion seccion-alt" id="propuesta">
+    <div class="container">
+
+      <span class="tag-label reveal">La propuesta</span>
+      <h2 class="seccion-titulo reveal">Un modelo de prevención<br>comunitaria</h2>
+      <div class="seccion-separador reveal"></div>
+      <p class="seccion-subtitulo reveal">
+        Este proyecto no promete eliminar la inseguridad. Propone fortalecer la prevención desde la comunidad con tres pilares claros: información, prevención y participación.
+      </p>
+
+      <div class="pilares-grid">
+
+        <!-- Pilar 1: INFORMACIÓN -->
+        <div class="pilar-card reveal reveal-delay-1">
+          <div class="pilar-numero">1</div>
+          <div class="pilar-icono">
+            <!-- Icono: señal de información -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rojo-vivo)" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <p class="pilar-nombre">Información</p>
+          <p class="pilar-subtag">Pilar 1</p>
+          <!-- Modificar los items de la lista aquí -->
+          <ul class="pilar-lista">
+            <li>Identificar riesgos en la comunidad.</li>
+            <li>Reconocer zonas, horarios y situaciones vulnerables.</li>
+            <li>Difundir datos claros y útiles.</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 2: PREVENCIÓN -->
+        <div class="pilar-card reveal reveal-delay-2">
+          <div class="pilar-numero">2</div>
+          <div class="pilar-icono">
+            <!-- Icono: escudo -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--amarillo)" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <p class="pilar-nombre">Prevención</p>
+          <p class="pilar-subtag">Pilar 2</p>
+          <ul class="pilar-lista">
+            <li>Promover rutas seguras en la comunidad.</li>
+            <li>Compartir medidas básicas de autocuidado.</li>
+            <li>Fomentar hábitos responsables sin culpar a las víctimas.</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 3: PARTICIPACIÓN -->
+        <div class="pilar-card reveal reveal-delay-3">
+          <div class="pilar-numero">3</div>
+          <div class="pilar-icono">
+            <!-- Icono: red de personas -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rojo-vivo)" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <p class="pilar-nombre">Participación</p>
+          <p class="pilar-subtag">Pilar 3</p>
+          <ul class="pilar-lista">
+            <li>Impulsar redes vecinales de apoyo.</li>
+            <li>Promover reportes responsables.</li>
+            <li>Conectar comunidad, escuela, familias y autoridades.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 5: RESPONSABILIDAD COMPARTIDA
+       Modificar: texto introductorio, items de cada columna
+  ============================================================ -->
+  <section class="seccion" id="responsabilidad">
+    <div class="container">
+
+      <span class="tag-label reveal">De quién es la responsabilidad</span>
+      <h2 class="seccion-titulo reveal">La seguridad no depende<br>de una sola parte</h2>
+      <div class="seccion-separador reveal"></div>
+      <p class="seccion-subtitulo reveal">
+        El gobierno tiene la obligación de garantizar seguridad, justicia, prevención y atención. La comunidad no sustituye esa responsabilidad; la acompaña, la exige y participa desde lo que sí puede hacer.
+      </p>
+
+      <div class="responsabilidad-grid reveal">
+
+        <!-- Columna: GOBIERNO -->
+        <div class="responsabilidad-col">
+          <div class="col-header">
+            <div class="col-icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--rojo-vivo)" stroke-width="2" width="20" height="20">
+                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M12 10v11M16 10v11"/>
+              </svg>
+            </div>
+            <h3 class="col-titulo">Gobierno</h3>
+          </div>
+          <ul class="col-lista">
+            <li>Crear políticas públicas de seguridad.</li>
+            <li>Garantizar seguridad en el territorio.</li>
+            <li>Investigar delitos y garantizar justicia.</li>
+            <li>Atender denuncias con eficiencia.</li>
+            <li>Fortalecer instituciones.</li>
+          </ul>
+        </div>
+
+        <!-- Columna: COMUNIDAD -->
+        <div class="responsabilidad-col">
+          <div class="col-header">
+            <div class="col-icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--amarillo)" stroke-width="2" width="20" height="20">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3 class="col-titulo">Comunidad</h3>
+          </div>
+          <ul class="col-lista">
+            <li>Organizarse y crear redes de apoyo.</li>
+            <li>Informarse con fuentes confiables.</li>
+            <li>Detectar y reportar riesgos.</li>
+            <li>Cuidar espacios y áreas comunes.</li>
+            <li>Apoyar a víctimas sin juzgar.</li>
+          </ul>
+        </div>
+
+        <!-- Columna: CIUDADANÍA -->
+        <div class="responsabilidad-col">
+          <div class="col-header">
+            <div class="col-icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--rojo-vivo)" stroke-width="2" width="20" height="20">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <h3 class="col-titulo">Ciudadanía</h3>
+          </div>
+          <ul class="col-lista">
+            <li>Prevenir riesgos en el día a día.</li>
+            <li>Reportar con responsabilidad.</li>
+            <li>Compartir solo información confiable.</li>
+            <li>No normalizar la violencia.</li>
+            <li>Exigir soluciones concretas.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Frase destacada — Modificar texto aquí -->
+      <div class="frase-box reveal">
+        <p>
+          "La comunidad no reemplaza al gobierno. Pero una comunidad informada tiene más fuerza para cuidarse, organizarse y exigir."
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 6: ACCIONES CONCRETAS
+       Modificar: texto de cada acción dentro de accion-texto
+  ============================================================ -->
+  <section class="seccion seccion-alt" id="acciones">
+    <div class="container">
+
+      <span class="tag-label reveal">Desde hoy</span>
+      <h2 class="seccion-titulo reveal">¿Qué sí podemos hacer?</h2>
+      <div class="seccion-separador reveal"></div>
+
+      <!-- Lista de acciones -->
+      <div class="acciones-grid">
+        <div class="accion-item reveal reveal-delay-1">
+          <span class="accion-num">01</span>
+          <p class="accion-texto">Crear mapas comunitarios de riesgo identificados por vecinos.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-2">
+          <span class="accion-num">02</span>
+          <p class="accion-texto">Compartir rutas seguras en la colonia y en grupos de comunicación vecinal.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-3">
+          <span class="accion-num">03</span>
+          <p class="accion-texto">Difundir contactos de emergencia: policía, bomberos, Cruz Roja.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-4">
+          <span class="accion-num">04</span>
+          <p class="accion-texto">Promover reportes responsables a través de canales oficiales.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-1">
+          <span class="accion-num">05</span>
+          <p class="accion-texto">Impulsar reuniones vecinales periódicas para coordinar seguridad.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-2">
+          <span class="accion-num">06</span>
+          <p class="accion-texto">Crear campañas escolares de prevención adaptadas a cada grupo de edad.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-3">
+          <span class="accion-num">07</span>
+          <p class="accion-texto">Evitar compartir rumores no verificados que generan pánico.</p>
+        </div>
+        <div class="accion-item reveal reveal-delay-4">
+          <span class="accion-num">08</span>
+          <p class="accion-texto">Apoyar a víctimas sin juzgar ni revictimizar.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 7: LO QUE NO PROPONEMOS
+       Modificar: texto de cada punto dentro de no-texto
+  ============================================================ -->
+  <section class="seccion" id="limites">
+    <div class="container">
+
+      <span class="tag-label reveal">Límites claros</span>
+      <h2 class="seccion-titulo reveal">Lo que este proyecto<br>NO promete</h2>
+      <div class="seccion-separador reveal"></div>
+
+      <div class="no-lista-grid">
+        <div class="no-item reveal reveal-delay-1">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No prometemos eliminar la inseguridad.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-2">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No sustituimos a las autoridades.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-3">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No fomentamos justicia por mano propia.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-4">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No culpamos a las víctimas por lo que les ocurre.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-1">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No proponemos vigilancia ilegal ni encubierta.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-2">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No compartimos datos personales ni ubicaciones sensibles.</p>
+        </div>
+        <div class="no-item reveal reveal-delay-3">
+          <span class="no-icono">✕</span>
+          <p class="no-texto">No difundimos rumores ni información sin verificar.</p>
+        </div>
+      </div>
+
+      <div class="frase-box reveal" style="margin-top:40px;border-left-color:var(--amarillo);background:rgba(201,162,39,0.05);">
+        <p style="font-size:clamp(1rem,2vw,1.3rem);">
+          "Este modelo busca prevenir, informar y organizar, no poner en riesgo a la comunidad."
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 8: IMPACTO ESPERADO
+       Modificar: texto de cada meta
+  ============================================================ -->
+  <section class="seccion seccion-alt" id="impacto">
+    <div class="container">
+
+      <span class="tag-label reveal">Metas reales</span>
+      <h2 class="seccion-titulo reveal">Lo que buscamos lograr</h2>
+      <div class="seccion-separador reveal"></div>
+
+      <div class="impacto-grid">
+        <div class="impacto-item reveal reveal-delay-1">
+          <div class="impacto-icono">📢</div>
+          <p class="impacto-texto">Que más personas conozcan medidas concretas de prevención.</p>
+        </div>
+        <div class="impacto-item reveal reveal-delay-2">
+          <div class="impacto-icono">🗺️</div>
+          <p class="impacto-texto">Que la comunidad identifique riesgos en su entorno inmediato.</p>
+        </div>
+        <div class="impacto-item reveal reveal-delay-3">
+          <div class="impacto-icono">📡</div>
+          <p class="impacto-texto">Que existan canales de información confiable y accesible.</p>
+        </div>
+        <div class="impacto-item reveal reveal-delay-4">
+          <div class="impacto-icono">🤝</div>
+          <p class="impacto-texto">Que se fortalezca la participación vecinal organizada.</p>
+        </div>
+        <div class="impacto-item reveal reveal-delay-1">
+          <div class="impacto-icono">🚫</div>
+          <p class="impacto-texto">Que se reduzca la normalización del miedo como parte de la vida cotidiana.</p>
+        </div>
+        <div class="impacto-item reveal reveal-delay-2">
+          <div class="impacto-icono">✊</div>
+          <p class="impacto-texto">Que la ciudadanía tenga más herramientas para exigir seguridad con fundamento.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 9: CIERRE FUERTE
+       Modificar: cierre-titulo, cierre-subtitulo, textos de botones
+  ============================================================ -->
+  <section class="cierre" id="cierre">
+    <div class="cierre-bg"></div>
+    <div class="cierre-lineas"></div>
+
+    <div class="container cierre-content">
+      <span class="tag-label reveal">El cambio empieza aquí</span>
+
+      <h2 class="cierre-titulo reveal">
+        No deberíamos vivir así…<br>
+        pero podemos empezar<br>
+        a <em>cambiarlo.</em>
+      </h2>
+
+      <p class="cierre-subtitulo reveal">
+        La inseguridad no se combate únicamente con miedo. También se enfrenta con información, comunidad, prevención y exigencia.
+      </p>
+
+      <div class="cierre-botones reveal">
+        <!-- Modificar href si se tiene un formulario o enlace real -->
+        <a href="#propuesta" class="btn btn-rojo">Únete a la prevención</a>
+        <a href="#acciones" class="btn btn-outline">Conoce las acciones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <p class="footer-marca">No deberíamos <span>vivir así</span></p>
+    <p class="footer-texto">Proyecto escolar de prevención comunitaria · Campaña de conciencia social</p>
+    <p class="footer-texto" style="margin-top:8px;">Hecho con compromiso · No es propaganda política · No sustituye a las autoridades</p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── CURSOR PERSONALIZADO ──────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+
+    if (cursor && cursorRing) {
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        setTimeout(() => {
+          cursorRing.style.left = e.clientX + 'px';
+          cursorRing.style.top = e.clientY + 'px';
+        }, 60);
+      });
+
+      document.querySelectorAll('a, button, .frase-card, .pilar-card, .accion-item').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+          cursorRing.style.width = '50px';
+          cursorRing.style.height = '50px';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorRing.style.width = '32px';
+          cursorRing.style.height = '32px';
+        });
+      });
+    }
+
+    // ── BARRA DE PROGRESO DE LECTURA ─────────────────────────────
+    const progreso = document.getElementById('progreso');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const pct = (scrollTop / docHeight) * 100;
+      progreso.style.width = pct + '%';
+    });
+
+    // ── ANIMACIONES AL HACER SCROLL (Intersection Observer) ───────
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ── INFOGRAFÍA DE 100 FIGURAS ─────────────────────────────────
+    // Modificar el número 63 para cambiar cuántas figuras se iluminan en rojo
+    const FIGURAS_ACTIVAS = 63; // ← CAMBIAR ESTE NÚMERO
+    const grid = document.getElementById('figurasGrid');
+
+    if (grid) {
+      for (let i = 0; i < 100; i++) {
+        const div = document.createElement('div');
+        div.classList.add('figura', i < FIGURAS_ACTIVAS ? 'activa' : 'inactiva');
+        div.innerHTML = `
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C10.3 2 9 3.3 9 5s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3zm0 8c-3.3 0-6 1.3-6 3v1h12v-1c0-1.7-2.7-3-6-3z"/>
+          </svg>`;
+        grid.appendChild(div);
+      }
+
+      // Animación de aparición escalonada para las figuras
+      const figuras = grid.querySelectorAll('.figura');
+      figuras.forEach((fig, i) => {
+        fig.style.opacity = '0';
+        fig.style.transition = `opacity 0.04s ${i * 15}ms`;
+      });
+
+      const figObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          figuras.forEach(fig => { fig.style.opacity = '1'; });
+          figObserver.disconnect();
+        }
+      }, { threshold: 0.3 });
+
+      figObserver.observe(grid);
+    }
+
+    // ── MENÚ MÓVIL ────────────────────────────────────────────────
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuCerrar = document.getElementById('menuCerrar');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    navToggle.addEventListener('click', () => {
+      mobileMenu.classList.add('abierto');
+      document.body.style.overflow = 'hidden';
+    });
+
+    menuCerrar.addEventListener('click', cerrarMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', cerrarMenu));
+
+    function cerrarMenu() {
+      mobileMenu.classList.remove('abierto');
+      document.body.style.overflow = '';
+    }
+
+    // ── NAVBAR: Cambio de color al hacer scroll ───────────────────
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'rgba(10,10,11,0.97)';
+      } else {
+        navbar.style.background = 'rgba(10,10,11,0.85)';
+      }
+    });
+  </script>
+
+</body>
+</html>
